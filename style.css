@@ -941,3 +941,85 @@ header {
     .contact-info p { justify-content: center; }
     .social-icons { justify-content: center; }
 }
+@media (max-width: 768px) {
+    .desktop-only { display: none; }
+    .menu-toggle { display: block; z-index: 1001; } /* لجعل الزر دائماً فوق المنيو */
+    
+    .nav-links {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -60%); /* تبدأ من أعلى قليلاً وهي مخفية */
+        width: 85%;
+        max-width: 350px;
+        background: white;
+        flex-direction: column;
+        padding: 40px 20px;
+        border-radius: 30px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        text-align: center;
+        gap: 20px;
+        
+        /* الحالة الافتراضية: مخفية تماماً */
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        z-index: 1000;
+    }
+
+    /* عندما تضاف كلاس active تظهر القائمة */
+    .nav-links.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translate(-50%, -50%); /* تستقر في المنتصف */
+    }
+
+    .nav-links li a {
+        font-size: 1.3rem;
+        display: block;
+        padding: 10px;
+        color: #333;
+    }
+}
+@media (max-width: 768px) {
+    /* ... أي أكواد أخرى اتركيه كما هي ... */
+
+    .nav-links {
+        position: fixed;
+        /* هنا التعديل: اجعلها تبدأ من مسافة 90px أو 100px لتبعد عن الناف بار */
+        top: 100px; 
+        left: 50%;
+        transform: translateX(-50%) translateY(-20px); /* تبدأ مزاحة للأعلى قليلاً */
+        width: 90%;
+        max-width: 350px;
+        background: white;
+        flex-direction: column;
+        padding: 30px 10px;
+        border-radius: 25px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        text-align: center;
+        gap: 15px;
+
+        /* حالة الإخفاء */
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: all 0.4s ease;
+        z-index: 999;
+    }
+
+    .nav-links.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        /* تظهر في مكانها الصحيح أسفل الناف بار */
+        transform: translateX(-50%) translateY(0); 
+    }
+
+    /* تأكدي أن الهيدر (الناف بار) له z-index أعلى ليظل في المقدمة */
+    header {
+        z-index: 1000;
+    }
+}
